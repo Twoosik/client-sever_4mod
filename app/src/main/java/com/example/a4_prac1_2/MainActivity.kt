@@ -3,9 +3,23 @@ package com.example.a4_prac1_2
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
@@ -14,7 +28,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme {
-                MainScreen()
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    MainScreen()
+                }
             }
         }
     }
@@ -22,64 +38,51 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen() {
-    var selectedTask by remember { mutableStateOf(0) }
-    
+    var currentTask by rememberSaveable { mutableStateOf(1) }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(12.dp)
     ) {
         Text(
-            text = "Практические задания 1-4",
-            style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.padding(bottom = 16.dp)
+            text = "Модуль 4. Практические задания",
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.padding(bottom = 12.dp)
         )
-        
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Button(
-                onClick = { selectedTask = 1 },
-                modifier = Modifier.weight(1f)
-            ) {
-                Text("Задание 1")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { currentTask = 1 }) { Text("1") }
+                Button(onClick = { currentTask = 2 }) { Text("2") }
+                Button(onClick = { currentTask = 3 }) { Text("3") }
+                Button(onClick = { currentTask = 4 }) { Text("4") }
             }
-            Button(
-                onClick = { selectedTask = 2 },
-                modifier = Modifier.weight(1f)
-            ) {
-                Text("Задание 2")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { currentTask = 5 }) { Text("5") }
+                Button(onClick = { currentTask = 6 }) { Text("6") }
+                Button(onClick = { currentTask = 7 }) { Text("7") }
             }
         }
-        
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+
+        Surface(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = 12.dp)
         ) {
-            Button(
-                onClick = { selectedTask = 3 },
-                modifier = Modifier.weight(1f)
-            ) {
-                Text("Задание 3")
-            }
-            Button(
-                onClick = { selectedTask = 4 },
-                modifier = Modifier.weight(1f)
-            ) {
-                Text("Задание 4")
-            }
-        }
-        
-        Spacer(modifier = Modifier.height(24.dp))
-        
-        when (selectedTask) {
-            1 -> Task1Screen()
-            2 -> Task2Screen()
-            3 -> Task3Screen()
-            4 -> Task4Screen()
-            else -> {
-                Text("Выберите задание")
+            when (currentTask) {
+                1 -> Task1Screen()
+                2 -> Task2Screen()
+                3 -> Task3Screen()
+                4 -> Task4Screen()
+                5 -> Task5Screen()
+                6 -> Task6Screen()
+                7 -> Task7Screen()
             }
         }
     }
