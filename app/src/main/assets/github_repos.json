@@ -1,0 +1,72 @@
+[
+  {
+    "id": 123456,
+    "full_name": "JetBrains/kotlin",
+    "description": "The Kotlin Programming Language",
+    "stargazers_count": 48000,
+    "language": "Kotlin"
+  },
+  {
+    "id": 123457,
+    "full_name": "square/retrofit",
+    "description": "A type-safe HTTP client for Android and Java",
+    "stargazers_count": 42000,
+    "language": "Java"
+  },
+  {
+    "id": 123458,
+    "full_name": "google/gson",
+    "description": "A Java serialization/deserialization library to convert Java Objects into JSON and back",
+    "stargazers_count": 23000,
+    "language": "Java"
+  },
+  {
+    "id": 123459,
+    "full_name": "ReactiveX/RxJava",
+    "description": "RxJava – Reactive Extensions for the JVM – a library for composing asynchronous and event-based programs",
+    "stargazers_count": 47000,
+    "language": "Java"
+  },
+  {
+    "id": 123460,
+    "full_name": "square/okhttp",
+    "description": "Square's meticulous HTTP client for the JVM, Android, and GraalVM",
+    "stargazers_count": 45000,
+    "language": "Kotlin"
+  },
+  {
+    "id": 123461,
+    "full_name": "bumptech/glide",
+    "description": "An image loading and caching library for Android focused on smooth scrolling",
+    "stargazers_count": 34000,
+    "language": "Java"
+  },
+  {
+    "id": 123462,
+    "full_name": "google/guava",
+    "description": "Google core libraries for Java",
+    "stargazers_count": 49000,
+    "language": "Java"
+  },
+  {
+    "id": 123463,
+    "full_name": "Kotlin/kotlinx.coroutines",
+    "description": "Library support for Kotlin coroutines",
+    "stargazers_count": 12000,
+    "language": "Kotlin"
+  },
+  {
+    "id": 123464,
+    "full_name": "JakeWharton/timber",
+    "description": "A logger with a small, extensible API which provides utility on top of Android's normal Log class",
+    "stargazers_count": 10000,
+    "language": "Java"
+  },
+  {
+    "id": 123465,
+    "full_name": "square/leakcanary",
+    "description": "A memory leak detection library for Android",
+    "stargazers_count": 29000,
+    "language": "Kotlin"
+  }
+]
