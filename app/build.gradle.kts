@@ -44,6 +44,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.1")
     implementation("io.coil-kt:coil-compose:2.4.0")
+
+    implementation("androidx.work:work-runtime-ktx:2.10.2")
     
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

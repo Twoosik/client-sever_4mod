@@ -9,15 +9,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -38,7 +36,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen() {
-    var currentTask by rememberSaveable { mutableStateOf(1) }
+    var currentTask by rememberSaveable { mutableIntStateOf(1) }
 
     Column(
         modifier = Modifier
@@ -51,29 +49,35 @@ fun MainScreen() {
             modifier = Modifier.padding(bottom = 12.dp)
         )
 
-        Column(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(bottom = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { currentTask = 1 }) { Text("1") }
-                Button(onClick = { currentTask = 2 }) { Text("2") }
-                Button(onClick = { currentTask = 3 }) { Text("3") }
-                Button(onClick = { currentTask = 4 }) { Text("4") }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { currentTask = 5 }) { Text("5") }
-                Button(onClick = { currentTask = 6 }) { Text("6") }
-                Button(onClick = { currentTask = 7 }) { Text("7") }
-            }
+            Button(onClick = { currentTask = 1 }) { Text("1") }
+            Button(onClick = { currentTask = 2 }) { Text("2") }
+            Button(onClick = { currentTask = 3 }) { Text("3") }
+            Button(onClick = { currentTask = 4 }) { Text("4") }
+            Button(onClick = { currentTask = 5 }) { Text("5") }
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Button(onClick = { currentTask = 6 }) { Text("6") }
+            Button(onClick = { currentTask = 7 }) { Text("7") }
+            Button(onClick = { currentTask = 8 }) { Text("8") }
+            Button(onClick = { currentTask = 9 }) { Text("9") }
         }
 
         Surface(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(top = 12.dp)
+                .fillMaxWidth()
+                .weight(1f)
         ) {
             when (currentTask) {
                 1 -> Task1Screen()
@@ -83,6 +87,8 @@ fun MainScreen() {
                 5 -> Task5Screen()
                 6 -> Task6Screen()
                 7 -> Task7Screen()
+                8 -> Task8Screen()
+                9 -> Task9Screen()
             }
         }
     }
