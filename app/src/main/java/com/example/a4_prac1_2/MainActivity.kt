@@ -73,7 +73,9 @@ fun MainScreen() {
             Button(onClick = { currentTask = 8 }) { Text("8") }
             Button(onClick = { currentTask = 9 }) { Text("9") }
             Button(onClick = { currentTask = 10 }) { Text("10") }
+            Button(onClick = { currentTask = 11 }) { Text("11") }
         }
+
 
         Surface(
             modifier = Modifier
@@ -91,6 +93,7 @@ fun MainScreen() {
                 8 -> Task8Screen()
                 9 -> Task9Screen()
                 10 -> Task10Screen()
+                11 -> Task11Screen()
             }
         }
     }
