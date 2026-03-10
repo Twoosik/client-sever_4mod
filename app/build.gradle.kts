@@ -47,6 +47,8 @@ dependencies {
 
     implementation("androidx.work:work-runtime-ktx:2.10.2")
     implementation("com.google.android.gms:play-services-location:21.3.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+    implementation("androidx.compose.material:material-icons-extended")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

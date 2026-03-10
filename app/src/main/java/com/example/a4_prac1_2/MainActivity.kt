@@ -73,7 +73,17 @@ fun MainScreen() {
             Button(onClick = { currentTask = 8 }) { Text("8") }
             Button(onClick = { currentTask = 9 }) { Text("9") }
             Button(onClick = { currentTask = 10 }) { Text("10") }
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+
             Button(onClick = { currentTask = 11 }) { Text("11") }
+            Button(onClick = { currentTask = 12 }) { Text("12") }
+            Button(onClick = { currentTask = 13 }) { Text("13") }
         }
 
 
@@ -94,6 +104,8 @@ fun MainScreen() {
                 9 -> Task9Screen()
                 10 -> Task10Screen()
                 11 -> Task11Screen()
+                12 -> Task12Screen()
+                13 -> Task13Screen()
             }
         }
     }
