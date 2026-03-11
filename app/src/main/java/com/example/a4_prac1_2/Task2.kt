@@ -12,10 +12,6 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
 import java.security.MessageDigest
 
-/**
- * Задание 2: Поиск дубликатов в больших файлах с timeout и отменой
- */
-
 @Composable
 fun Task2Screen() {
     var result by remember { mutableStateOf("Нажмите кнопку для запуска") }

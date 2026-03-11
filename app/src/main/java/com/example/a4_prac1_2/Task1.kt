@@ -15,10 +15,6 @@ import kotlinx.serialization.json.Json
 import kotlin.random.Random
 import kotlin.system.measureTimeMillis
 
-/**
- * Задание 1: Параллельная загрузка и обработка нескольких источников данных
- */
-
 private val task1Json = Json { ignoreUnknownKeys = true }
 
 @Serializable
