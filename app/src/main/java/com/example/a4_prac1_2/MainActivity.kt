@@ -84,6 +84,7 @@ fun MainScreen() {
             Button(onClick = { currentTask = 11 }) { Text("11") }
             Button(onClick = { currentTask = 12 }) { Text("12") }
             Button(onClick = { currentTask = 13 }) { Text("13") }
+            Button(onClick = { currentTask = 14 }) { Text("14") }
         }
 
 
@@ -106,6 +107,7 @@ fun MainScreen() {
                 11 -> Task11Screen()
                 12 -> Task12Screen()
                 13 -> Task13Screen()
+                14 -> Task14Screen()
             }
         }
     }
